@@ -1,7 +1,7 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import WrapperRouter from './router'
 
-import Login from './pages/Login'
+import WrapperRouter from './router'
+import toast, { Toaster } from 'react-hot-toast'
+
 
 export default function App() {
   return (
@@ -14,7 +14,13 @@ export default function App() {
     //     <Route path="/login" element={<Login />} />
     //   </Routes>
     // </BrowserRouter>
+    <>
     <WrapperRouter />
+    <Toaster />
+
+
+    </>
+    
 
   )
 }

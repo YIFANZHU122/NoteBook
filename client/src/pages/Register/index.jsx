@@ -1,0 +1,77 @@
+
+import logo from '../../assets/logo.png'
+import styles from './index.module.less'
+import { Button, Input, Form } from 'react-vant'
+import toast from 'react-hot-toast'
+import axios from '../../api'
+import { useNavigate } from 'react-router'
+
+
+
+export default function Register() {
+    const [form] = Form.useForm()
+
+    const navigate = useNavigate()
+    const onFinish = async values => {
+        const res = await axios.post('/user/register', values)
+        toast.success(res.msg)
+        setTimeout(() => {
+            navigate('/login',{state:{username: values.username, password: values.password}})
+        }, 1000)
+
+    }
+    return (
+        <div className={styles.login}>
+            <h1 className={styles.title}>注册</h1>
+            <div className={styles['login-wrapper']}>
+                <div className={styles.avator}>
+                    <img className={styles['avator-img']} src={logo} alt='' />
+                </div>
+                <Form
+                    form={form}
+                    onFinish={onFinish}
+                    footer={
+                        <div style={{ margin: '16px 16px 0' }}>
+                            <Button round nativeType='submit' type='primary' block>
+                                注册
+                            </Button>
+                        </div>
+                    }
+                >
+                    <Form.Item
+                        rules={[{ required: true, message: '请填写用户名' }]}
+                        name='username'
+                        label='用户名'
+                        labelWidth={50}
+                    >
+                        <Input placeholder='请输入用户名' />
+
+                    </Form.Item>
+                    <Form.Item
+                        rules={[{ required: true, message: '请填写密码' }]}
+                        name='password'
+                        label='密码'
+                        labelWidth={50}
+
+                    >
+                        <Input placeholder='请输入密码' />
+                    </Form.Item>
+                    <Form.Item
+                        rules={[{ required: true, message: '请填写昵称' }]}
+                        name='nickname'
+                        label='昵称'
+                        labelWidth={50}
+
+                    >
+                        <Input placeholder='请输入昵称' />
+                    </Form.Item>
+                </Form>
+            </div>
+
+            <p className={styles['login-tip']} onClick={() => navigate('/login')}>
+
+                还没有账号？去登录
+            </p>
+        </div>
+    )
+}
